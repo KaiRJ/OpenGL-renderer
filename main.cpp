@@ -1,6 +1,6 @@
 #include "Gui.hpp"
-#include "Menu.hpp"
 #include "Renderer.hpp"
+#include "TestMenu.hpp"
 #include "Window.hpp"
 #include <cassert>
 #include <glm/gtc/matrix_transform.hpp>
@@ -11,7 +11,7 @@ int main(int argc, char** argv)
     Gui::initialise(window.getWindow());
     Renderer::initialise();
 
-    Test::Menu test_menu {};
+    Test::TestMenu test_menu {};
     if (argc > 1)
     {
         std::string test_id = argv[1];

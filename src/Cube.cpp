@@ -1,8 +1,7 @@
 #include "Cube.hpp"
 
-Cube::Cube()
+Cube::Cube() : vertex_buffer {vertices}
 {
-    vertex_buffer.AddData(vertices);
     vertex_buffer_layout.Push<float>(3);
     vertex_buffer_layout.Push<float>(2);
     vertex_array.AddBuffer(vertex_buffer, vertex_buffer_layout);

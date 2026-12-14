@@ -7,25 +7,23 @@
 class VertexBuffer
 {
   public:
-    VertexBuffer() = default;
+    template <typename T, std::size_t N>
+    VertexBuffer(std::array<T, N> data);
     ~VertexBuffer();
 
     void Bind() const;
-    void Unbind() const;
-
-    template <typename T, std::size_t N>
-    void AddData(std::array<T, N> data);
+    static void Unbind();
 
   private:
-    unsigned int m_bufferID;
+    unsigned int buffer_id;
 };
 
 template <typename T, std::size_t N>
-void VertexBuffer::AddData(std::array<T, N> data)
+VertexBuffer::VertexBuffer(std::array<T, N> data)
 {
-    glGenBuffers(1, &m_bufferID);
-    glBindBuffer(GL_ARRAY_BUFFER, m_bufferID);
-    glBufferData(GL_ARRAY_BUFFER, data.size() * sizeof(T), data.data(), GL_STATIC_DRAW);
+    glGenBuffers(1, &buffer_id);
+    glBindBuffer(GL_ARRAY_BUFFER, buffer_id);
+    glBufferData(GL_ARRAY_BUFFER, N * sizeof(T), data.data(), GL_STATIC_DRAW);
 }
 
 #endif

@@ -1,7 +1,7 @@
 #include "VertexBuffer.hpp"
 
-VertexBuffer::~VertexBuffer() { glDeleteBuffers(1, &m_bufferID); }
+VertexBuffer::~VertexBuffer() { glDeleteBuffers(1, &buffer_id); }
 
-void VertexBuffer::Bind() const { glBindBuffer(GL_ARRAY_BUFFER, m_bufferID); }
+void VertexBuffer::Bind() const { glBindBuffer(GL_ARRAY_BUFFER, buffer_id); }
 
-void VertexBuffer::Unbind() const { glBindBuffer(GL_ARRAY_BUFFER, 0); }
+void VertexBuffer::Unbind() { glBindBuffer(GL_ARRAY_BUFFER, 0); }

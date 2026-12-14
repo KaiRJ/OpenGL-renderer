@@ -19,8 +19,11 @@ class Triangle
     VertexBufferLayout vertexBufferLayout;
     VertexArray vertexArray;
 
-    static constexpr std::array<float, 9> vertices {-0.5F, -0.5F, 0.0F, 0.5F, -0.5F,
-                                                    0.0F,  0.0F,  0.5F, 0.0F};
+    static constexpr std::array<float, 9> vertices {
+        -0.5F, -0.5F, 0.0F, // bottom left
+        0.5F,  -0.5F, 0.0F, // bottom right
+        0.0F,  0.5F,  0.0F  // top
+    };
 };
 
 #endif

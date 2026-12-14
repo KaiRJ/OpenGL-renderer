@@ -1,17 +1,18 @@
-#include "Menu.hpp"
-#include "ClearColour.hpp"
-#include "DemoWindow.hpp"
-#include "Triangles.hpp"
+#include "TestMenu.hpp"
+#include "TestClearColour.hpp"
+#include "TestDemoWindow.hpp"
+#include "TestSquare.hpp"
+#include "TestTriangle.hpp"
 #include "imgui.h"
 #include <iostream>
 
 namespace Test
 {
-    Menu::Menu() : current_test {nullptr} { registerTests(); }
+    TestMenu::TestMenu() : current_test {nullptr} { registerTests(); }
 
-    Menu::Menu(Test*& test) : current_test {test} { registerTests(); }
+    TestMenu::TestMenu(Test*& test) : current_test {test} { registerTests(); }
 
-    void Menu::onUpdate(float delta_time)
+    void TestMenu::onUpdate(float delta_time)
     {
         if (current_test)
         {
@@ -19,7 +20,7 @@ namespace Test
         }
     }
 
-    void Menu::onRender()
+    void TestMenu::onRender()
     {
         if (current_test)
         {
@@ -27,7 +28,7 @@ namespace Test
         }
     }
 
-    void Menu::onImGuiRender()
+    void TestMenu::onImGuiRender()
     {
         if (current_test)
         {
@@ -46,7 +47,7 @@ namespace Test
         }
     }
 
-    void Menu::setTest(const std::string& test_id)
+    void TestMenu::setTest(const std::string& test_id)
     {
         for (const auto& test : tests)
         {
@@ -61,14 +62,15 @@ namespace Test
         listTests();
     }
 
-    void Menu::registerTests()
+    void TestMenu::registerTests()
     {
-        registerTest<DemoWindow>("imgui", "ImGui Demo Window");
-        registerTest<ClearColour>("clear", "Clear Colour");
-        registerTest<Triangles>("triangles", "Triangles");
+        registerTest<TestDemoWindow>("imgui", "ImGui Demo Window");
+        registerTest<TestClearColour>("clear", "Clear Colour");
+        registerTest<TestTriangle>("triangle", "Triangle");
+        registerTest<TestSquare>("square", "Square");
     }
 
-    void Menu::addTestButtons()
+    void TestMenu::addTestButtons()
     {
         for (const auto& test : tests)
         {
@@ -79,7 +81,7 @@ namespace Test
         }
     }
 
-    void Menu::listTests() const
+    void TestMenu::listTests() const
     {
         std::cout << "Available tests:\n";
         for (const auto& test : tests)

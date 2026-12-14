@@ -10,12 +10,12 @@ class VertexArray
     VertexArray();
     ~VertexArray();
 
-    void AddBuffer(const VertexBuffer& vb, const VertexBufferLayout& layout) const;
+    void AddBuffer(const VertexBuffer& vbo, const VertexBufferLayout& layout) const;
     void Bind() const;
-    void Unbind() const;
+    static void Unbind();
 
   private:
-    unsigned int m_bufferID {};
+    unsigned int buffer_id {};
 };
 
 #endif

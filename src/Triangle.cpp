@@ -1,8 +1,7 @@
 #include "Triangle.hpp"
 
-Triangle::Triangle()
+Triangle::Triangle() : vertexBuffer {vertices}
 {
-    vertexBuffer.AddData(vertices);
     vertexBufferLayout.Push<float>(3);
     vertexArray.AddBuffer(vertexBuffer, vertexBufferLayout);
 }

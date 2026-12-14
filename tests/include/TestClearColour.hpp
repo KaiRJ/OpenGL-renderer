@@ -1,16 +1,16 @@
-#ifndef CLEAR_COLOUR_HPP
-#define CLEAR_COLOUR_HPP
+#ifndef TEST_CLEAR_COLOUR_HPP
+#define TEST_CLEAR_COLOUR_HPP
 
 #include "Test.hpp"
 #include <array>
 
 namespace Test
 {
-    class ClearColour : public Test
+    class TestClearColour : public Test
     {
       public:
-        ClearColour();
-        ~ClearColour() override = default;
+        TestClearColour();
+        ~TestClearColour() override = default;
 
         void onRender() override;
         void onImGuiRender() override;

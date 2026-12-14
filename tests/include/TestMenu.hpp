@@ -1,5 +1,5 @@
-#ifndef MENU_HPP
-#define MENU_HPP
+#ifndef TEST_MENU_HPP
+#define TEST_MENU_HPP
 
 #include "Test.hpp"
 #include <functional>
@@ -9,12 +9,12 @@
 
 namespace Test
 {
-    class Menu : public Test
+    class TestMenu : public Test
     {
       public:
-        Menu();
-        Menu(Test*& test);
-        ~Menu() override = default;
+        TestMenu();
+        TestMenu(Test*& test);
+        ~TestMenu() override = default;
 
         void onUpdate(float delta_time) override;
         void onRender() override;
