@@ -18,8 +18,8 @@ int main(int argc, char** argv)
         test_menu.setTest(test_id);
     }
 
-    {                           // ensure objects are destroyed before glfwTerminate()
-        float delta_time {0.0}; // time between current frame and last frame
+    { // ensure objects are destroyed before glfwTerminate()
+        float delta_time {0.0};
         float last_frame {0.0};
         while (!window.shouldClose())
         {

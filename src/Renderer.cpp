@@ -38,7 +38,6 @@ namespace Renderer
         index_buffer.bind();
         glDrawElements(GL_TRIANGLES, index_buffer.getCount(), GL_UNSIGNED_INT, nullptr);
     }
-
 } // namespace Renderer
 
 void loadOpenglPointers()

@@ -14,10 +14,18 @@ namespace Test
         ~TestSquare() override = default;
 
         void onRender() override;
+        void onImGuiRender() override;
 
       private:
         Square square;
         Shader shader {"shaders/triangle.vert", "shaders/triangle.frag"};
+
+        enum RenderMode : std::uint8_t
+        {
+            FILL,
+            LINE
+        };
+        RenderMode mode {FILL};
     };
 } // namespace Test
 
